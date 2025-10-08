@@ -1,0 +1,141 @@
+/* style.css - styles personnalisés */
+
+/* Fonts */
+:root {
+  --mb-orange: #ff8c42;
+  --mb-beige: #f9dec9;
+  --mb-green: #78be20;
+  --mb-brown: #8b4513;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--mb-orange);
+  color: #fff;
+  padding: 0.65rem 1.1rem;
+  border-radius: 9999px;
+  display: inline-block;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 8px 20px rgba(255, 140, 66, 0.12);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(255, 140, 66, 0.14);
+}
+
+.btn-outline {
+  border: 2px solid var(--mb-brown);
+  color: var(--mb-brown);
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+/* Category buttons */
+.category-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--mb-brown);
+  background: white;
+  color: var(--mb-brown);
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.category-btn.active,
+.category-btn:hover {
+  background: var(--mb-brown);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Feature cards */
+.feature-card {
+  background: rgba(249, 222, 201, 0.5);
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  text-align: center;
+}
+.feature-card .icon {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+/* Product card hover */
+.candy-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.candy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  outline: none;
+}
+.input:focus {
+  box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.08);
+  border-color: var(--mb-orange);
+}
+
+/* Navigation link underline */
+.nav-link {
+  color: #374151;
+  font-weight: 600;
+  position: relative;
+  text-decoration: none;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: var(--mb-orange);
+  transition: width 0.25s;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Cart badge */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Small responsiveness helpers */
+@media (max-width: 640px) {
+  .hero-card {
+    transform: translateY(0);
+  }
+}
+
+/* Field error */
+.field-error {
+  margin-top: 0.25rem;
+}
+
+/* Back to top button shown/hidden handled by JS (toggle 'hidden') */
