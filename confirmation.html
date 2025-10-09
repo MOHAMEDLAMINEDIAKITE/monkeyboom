@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commande confirmée - Monkey Boom</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "mb-orange": "#FF8C42",
+              "mb-beige": "#F9DEC9",
+              "mb-green": "#78BE20",
+              "mb-brown": "#8B4513",
+            },
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+              fredoka: ['"Fredoka One"', "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #fff7ef;
+      }
+      .card {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+    </style>
+  </head>
+  <body class="text-mb-brown">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur sticky top-0 z-40">
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="logo monkey.png" alt="Monkey Boom" width="110" />
+          <span class="font-fredoka text-xl text-mb-orange">Monkey Boom</span>
+        </a>
+        <nav class="hidden sm:flex gap-6 text-mb-brown">
+          <a href="boutique.html" class="hover:underline">Boutique</a>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      class="max-w-6xl mx-auto px-4 py-10 grid lg:grid-cols-[1fr_420px] gap-8"
+    >
+      <section>
+        <h1 class="text-3xl font-fredoka mb-4">Commande confirmée ! 🎉</h1>
+        <p class="text-gray-700 mb-6">
+          Merci pour votre confiance. Notre équipe va vous appeler pour
+          confirmer l’adresse et livrer vos bonbons à Conakry. Le paiement se
+          fait <strong>à la livraison</strong>.
+        </p>
+
+        <div class="card bg-white rounded-2xl p-6">
+          <h2 class="text-xl font-semibold mb-4">Détails de livraison</h2>
+          <div id="customerBlock" class="text-gray-700"></div>
+        </div>
+
+        <div class="mt-6">
+          <a
+            href="boutique.html"
+            class="inline-block bg-mb-orange text-white px-6 py-3 rounded-xl"
+          >
+            Continuer vos achats
+          </a>
+        </div>
+      </section>
+
+      <aside class="card bg-white rounded-2xl p-6 h-fit">
+        <h2 class="text-xl font-semibold mb-4">Résumé de la commande</h2>
+        <div
+          id="orderItems"
+          class="space-y-3 max-h-[420px] overflow-auto pr-1"
+        ></div>
+        <div
+          class="flex items-center justify-between py-3 text-lg font-semibold border-t mt-3"
+        >
+          <span>Total</span><span id="orderTotal">0 GNF</span>
+        </div>
+        <p class="text-sm text-gray-500 mt-2">
+          Livraison : à convenir avec le livreur.
+        </p>
+      </aside>
+    </main>
+
+    <script>
+      function money(v) {
+        return `${v.toLocaleString("fr-FR")} GNF`;
+      }
+
+      const data = JSON.parse(sessionStorage.getItem("lastOrder") || "{}");
+      const items = Array.isArray(data.items) ? data.items : [];
+      const customer = data.customer || {};
+      const total = data.total || 0;
+
+      // Client block
+      const cb = document.getElementById("customerBlock");
+      cb.innerHTML = `
+      <p><strong>Client :</strong> ${customer.prenom || ""} ${
+        customer.nom || ""
+      }</p>
+      <p><strong>Téléphone :</strong> ${customer.telephone || ""}</p>
+      ${
+        customer.email
+          ? `<p><strong>Email :</strong> ${customer.email}</p>`
+          : ""
+      }
+      <p><strong>Quartier :</strong> ${customer.quartier || ""}</p>
+      ${
+        customer.remarques
+          ? `<p class="mt-2"><strong>Remarques :</strong> ${customer.remarques}</p>`
+          : ""
+      }
+      <p class="mt-2 text-sm text-gray-500">Date : ${new Date(
+        data.createdAt || Date.now()
+      ).toLocaleString("fr-FR")}</p>
+    `;
+
+      // Items
+      const list = document.getElementById("orderItems");
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between";
+        row.innerHTML = `<span class="text-sm">${it.qty} × ${it.name}</span>
+                       <span class="text-sm font-medium">${money(
+                         it.price * it.qty
+                       )}</span>`;
+        list.appendChild(row);
+      });
+      document.getElementById("orderTotal").textContent = money(total);
+
+      // Clean lastOrder after rendering (optional)
+      // sessionStorage.removeItem("lastOrder");
+    </script>
+  </body>
+</html>
