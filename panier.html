@@ -3,602 +3,277 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Boutique - Monkey Boom</title>
+    <title>Panier - Monkey Boom</title>
+
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "mb-orange": "#FF8C42",
+              "mb-beige": "#F9DEC9",
+              "mb-green": "#78BE20",
+              "mb-brown": "#8B4513",
+            },
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+              fredoka: ['"Fredoka One"', "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
       body {
-        font-family: Arial, sans-serif;
-        background-color: #fdf5e6;
-        margin: 0;
-        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: #fff7ef;
       }
-
-      /* ----------------- Icône panier ----------------- */
-      #cartIcon {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: #ff8c42;
-        color: white;
-        font-size: 2rem;
-        padding: 15px;
-        border-radius: 50%;
-        cursor: pointer;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        z-index: 1000;
-        transition: transform 0.2s ease;
+      .card {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
       }
-      #cartIcon:hover {
-        transform: scale(1.1);
-      }
-      #cartCount {
-        position: absolute;
-        top: 5px;
-        right: 5px;
-        background: #8b4513;
-        color: white;
-        font-size: 0.8rem;
-        padding: 3px 7px;
-        border-radius: 50%;
-        font-weight: bold;
-      }
-
-      /* ----------------- Panier flottant ----------------- */
-      #cartPanel {
-        position: fixed;
-        top: 0;
-        right: -750px; /* corrigé */
-        width: 320px;
-        height: 100%;
-        background: #fdf5e6;
-        border-left: 2px solid #8b4513;
-        border-radius: 10px 0 0 10px;
-        padding: 20px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        z-index: 1500;
-        transition: right 0.3s ease;
-        display: flex;
-        flex-direction: column;
-      }
-      #cartPanel.active {
-        right: 0;
-      }
-
-      #cartPanel h2 {
-        text-align: center;
-        color: #4caf50;
-        margin-bottom: 15px;
-        text-decoration: underline;
-      }
-
-      #closeCart {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: none;
-        border: none;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: #8b4513;
-      }
-
-      #cartTable {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 10px;
-      }
-      #cartTable th,
-      #cartTable td {
-        border-bottom: 1px solid #ccc;
-        padding: 6px;
-        text-align: center;
-        font-size: 0.9rem;
-      }
-
-      #checkoutForm input {
-        width: 100%;
-        padding: 8px;
-        margin: 6px 0;
-        border-radius: 5px;
-        border: 1px solid #8b4513;
-      }
-      #checkoutBtn {
-        background: #e6762e;
-        color: white;
-        padding: 10px;
-        width: 100%;
-        margin-top: 8px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-      }
-      #checkoutBtn:hover {
-        background: #5e2e0f;
-      }
-
-      #clearCart {
-        background: #8b4513;
-        color: white;
-        padding: 10px;
-        width: 100%;
-        margin-top: 8px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-      }
-      #clearCart:hover {
-        background: #ff8c42;
-      }
-
-      /* ----------------- Produits ----------------- */
-      .boutique-section {
-        padding: 40px 20px;
-        text-align: center;
-      }
-
-      .titre-boutique {
-        margin: 20px;
-        color: #8b4513;
-        font-size: 28px;
-      }
-
-      .intro-boutique {
-        margin-bottom: 30px;
-        font-size: 16px;
-      }
-
-      .produits-liste {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
-      }
-
-      .produits-container {
-        border: 1px solid #ddd;
-        padding: 15px;
-        border-radius: 12px;
-        width: 200px;
-        background: #fff;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        transition: transform 0.2s ease;
-      }
-
-      .produits-container:hover {
-        transform: scale(1.05);
-      }
-
-      .carte-produit {
-        padding: 10px;
-      }
-
-      .icone {
-        font-size: 40px;
-        margin-bottom: 10px;
-      }
-
-      /* couleurs personnalisées */
-      .orange {
-        background-color: #ffe5b4;
-      }
-      .marron {
-        background-color: #e0c097;
-      }
-      .vert {
-        background-color: #c3f0ca;
-      }
-      .bleu {
-        background-color: #c7e0f4;
-      }
-
-      .addToCartBtn {
-        background: #ff7b00;
-        border: none;
-        padding: 8px 12px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 18px;
-        color: white;
-        transition: background 0.3s ease;
-      }
-      .addToCartBtn:hover {
-        background: #e56700;
-      }
-
-      /* ----------------- Popup ----------------- */
-      #popup {
-        position: fixed;
-        bottom: 100px;
-        right: 20px;
-        background: #4caf50;
-        color: white;
-        padding: 12px 18px;
+      .qty-btn {
+        width: 36px;
+        height: 36px;
         border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        font-weight: bold;
-        z-index: 2000;
-        opacity: 0;
-        transform: translateY(20px);
-        transition: all 0.5s ease;
-      }
-      #popup.show {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* ----------------- Responsive ----------------- */
-      @media (max-width: 768px) {
-        #cartPanel {
-          width: 90%;
-        }
-        .produits-container {
-          width: 45%;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .produits-container {
-          width: 100%;
-        }
-      }
-      .bouton-retour-container {
-        margin-top: 30px;
-        margin-left: 30px;
-        text-align: start;
-      }
-
-      .btn-retour {
-        display: inline-block;
-        padding: 10px 20px;
-        background-color: #8b4513;
-        color: white;
-        text-decoration: none;
-        border-radius: 8px;
-        font-size: 16px;
-        transition: background 0.3s ease, transform 0.2s ease;
-      }
-
-      .btn-retour:hover {
-        background-color: #a0522d;
-        transform: scale(1.05);
-      }
-      .btn-retour:active {
-        transform: scale(0.95);
+        border: 1px solid #e5e7eb;
       }
     </style>
   </head>
-  <body>
-    <div class="bouton-retour-container">
-      <a href="monkeyboom.html" class="btn-retour">⬅ Retour à l'accueil</a>
-    </div>
-
-    <!-- Produits -->
-    <section id="boutique" class="boutique-section">
-      <h2 class="titre-boutique">Notre Boutique</h2>
-      <p class="intro-boutique">
-        Découvrez notre sélection de bonbons naturels, fabriqués avec des
-        ingrédients de qualité et beaucoup d'amour.
-      </p>
-
-      <div class="produits-liste">
-        <div class="produits-container">
-          <div class="carte-produit orange">
-            <div class="icone">
-              <img src="image1.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Baobab</h3>
-            <p>Délicieux bonbon naturel</p>
-            <p><strong>5000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Baobab"
-              data-price="5000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit marron">
-            <div class="icone">
-              <img src="image3.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Cacao</h3>
-            <p>Saveur chocolatée</p>
-            <p><strong>7000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Cacao"
-              data-price="7000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit vert">
-            <div class="icone">
-              <img src="image2.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Pomme</h3>
-            <p>Goût fruité et frais</p>
-            <p><strong>6000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Pomme"
-              data-price="6000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit bleu">
-            <div class="icone">
-              <img src="image4.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Myrtille</h3>
-            <p>Délicieux et acidulé</p>
-            <p><strong>8000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Myrtille"
-              data-price="8000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-        <div class="produits-container">
-          <div class="carte-produit orange">
-            <div class="icone">
-              <img src="image1.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Baobab</h3>
-            <p>Délicieux bonbon naturel</p>
-            <p><strong>5000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Baobab"
-              data-price="5000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit marron">
-            <div class="icone">
-              <img src="image3.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Cacao</h3>
-            <p>Saveur chocolatée</p>
-            <p><strong>7000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Cacao"
-              data-price="7000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit vert">
-            <div class="icone">
-              <img src="image2.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Pomme</h3>
-            <p>Goût fruité et frais</p>
-            <p><strong>6000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Pomme"
-              data-price="6000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit bleu">
-            <div class="icone">
-              <img src="image4.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Myrtille</h3>
-            <p>Délicieux et acidulé</p>
-            <p><strong>8000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Myrtille"
-              data-price="8000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-        <div class="produits-container">
-          <div class="carte-produit orange">
-            <div class="icone">
-              <img src="image1.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Baobab</h3>
-            <p>Délicieux bonbon naturel</p>
-            <p><strong>5000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Baobab"
-              data-price="5000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-
-        <div class="produits-container">
-          <div class="carte-produit marron">
-            <div class="icone">
-              <img src="image3.png" alt="produits" width="150" />
-            </div>
-            <h3>Bonbon Cacao</h3>
-            <p>Saveur chocolatée</p>
-            <p><strong>7000 GNF</strong></p>
-            <button
-              class="addToCartBtn"
-              data-name="Bonbon Cacao"
-              data-price="7000"
-            >
-              🛒
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Icône panier -->
-    <div id="cartIcon">🛒 <span id="cartCount">0</span></div>
-
-    <!-- Panneau panier -->
-    <div id="cartPanel">
-      <button id="closeCart">❌</button>
-      <h2>Votre Panier</h2>
-      <table id="cartTable">
-        <thead>
-          <tr>
-            <th>Produit</th>
-            <th>Prix</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <div>
-        <p>Total : <span id="totalPrice">0</span> GNF</p>
-      </div>
-
-      <form
-        id="checkoutForm"
-        action="https://formsubmit.co/monkeyboom224@gmail.com"
-        method="POST"
+  <body class="text-mb-brown">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur sticky top-0 z-40">
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
       >
-        <input type="hidden" name="orderDetails" id="orderDetails" />
-        <input
-          type="tel"
-          name="phone"
-          placeholder="Votre numéro de téléphone"
-          required
-        />
-        <button type="submit" id="checkoutBtn">Valider le panier</button>
-      </form>
-      <button id="clearCart">Vider le panier</button>
-    </div>
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="logo monkey.png" alt="Monkey Boom" width="110" />
+          <span class="font-fredoka text-xl text-mb-orange">Monkey Boom</span>
+        </a>
+        <nav class="hidden sm:flex gap-6 text-mb-brown">
+          <a href="index.html#accueil" class="hover:underline">Accueil</a>
+          <a href="index.html#a-propos" class="hover:underline">À propos</a>
+          <a href="boutique.html" class="hover:underline">Boutique</a>
+          <a href="index.html#contact" class="hover:underline">Contact</a>
+        </nav>
+      </div>
+    </header>
 
-    <!-- Popup -->
-    <div id="popup"></div>
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <!-- Fil d’ariane -->
+      <nav class="text-sm text-gray-500 mb-6">
+        <a href="boutique.html" class="hover:underline">Boutique</a>
+        <span class="mx-2">›</span>
+        <span class="text-mb-brown font-medium">Panier</span>
+      </nav>
+
+      <h1 class="text-3xl font-fredoka mb-6">Votre panier</h1>
+
+      <div class="grid lg:grid-cols-[1fr_360px] gap-6">
+        <!-- Liste des articles -->
+        <section id="cartList" class="space-y-4"></section>
+
+        <!-- Résumé -->
+        <aside class="card bg-white rounded-2xl p-5 h-fit">
+          <h2 class="text-lg font-semibold mb-4">Résumé de la commande</h2>
+          <div class="flex items-center justify-between py-2 border-b">
+            <span>Sous-total</span><span id="subtotal">0 GNF</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b">
+            <span>Livraison</span><span class="text-gray-500">À convenir</span>
+          </div>
+          <div
+            class="flex items-center justify-between py-3 text-lg font-semibold"
+          >
+            <span>Total</span><span id="total">0 GNF</span>
+          </div>
+
+          <button
+            id="nextBtn"
+            class="w-full mt-3 bg-mb-green text-white py-3 rounded-xl font-medium hover:brightness-95 disabled:opacity-50"
+          >
+            Suivant
+          </button>
+          <a
+            href="boutique.html"
+            class="w-full mt-3 inline-block text-center bg-mb-brown text-white py-3 rounded-xl font-medium hover:brightness-95"
+          >
+            Continuer vos achats
+          </a>
+        </aside>
+      </div>
+
+      <!-- Suggestions -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-semibold mb-4">Vous pourriez aussi aimer</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card bg-white rounded-2xl p-4">
+            <img src="image1.png" alt="" class="w-full h-40 object-contain" />
+            <div class="mt-3">
+              <p class="font-medium">Bonbon Baobab</p>
+              <p class="text-sm text-gray-500">5000 GNF</p>
+            </div>
+          </div>
+          <div class="card bg-white rounded-2xl p-4">
+            <img src="image2.png" alt="" class="w-full h-40 object-contain" />
+            <div class="mt-3">
+              <p class="font-medium">Bonbon Pomme</p>
+              <p class="text-sm text-gray-500">6000 GNF</p>
+            </div>
+          </div>
+          <div class="card bg-white rounded-2xl p-4">
+            <img src="image3.png" alt="" class="w-full h-40 object-contain" />
+            <div class="mt-3">
+              <p class="font-medium">Bonbon Cacao</p>
+              <p class="text-sm text-gray-500">7000 GNF</p>
+            </div>
+          </div>
+          <div class="card bg-white rounded-2xl p-4">
+            <img src="image4.png" alt="" class="w-full h-40 object-contain" />
+            <div class="mt-3">
+              <p class="font-medium">Bonbon Myrtille</p>
+              <p class="text-sm text-gray-500">8000 GNF</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <script>
-      let cart = JSON.parse(localStorage.getItem("monkeyCart")) || [];
+      // ---------------- Storage with migration ----------------
+      const KEY_V2 = "monkeyCartV2"; // [{ name, price:number, qty:number, img? }]
+      const KEY_V1 = "monkeyCart"; // legacy: [{ name, price }]
 
-      function saveCart() {
-        localStorage.setItem("monkeyCart", JSON.stringify(cart));
+      const money = (v) => `${Number(v).toLocaleString("fr-FR")} GNF`;
+
+      function readV2() {
+        try {
+          const raw = localStorage.getItem(KEY_V2);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+      function writeV2(list) {
+        localStorage.setItem(KEY_V2, JSON.stringify(list || []));
       }
 
+      // If V2 empty but V1 exists, migrate it to V2
+      function ensureCart() {
+        let v2 = readV2();
+        if (v2.length) return v2;
+
+        try {
+          const raw = localStorage.getItem(KEY_V1);
+          const v1 = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(v1) && v1.length) {
+            v2 = v1.map((it) => ({
+              name: it.name,
+              price: Number(it.price) || 0,
+              qty: 1,
+            }));
+            writeV2(v2);
+          }
+        } catch {}
+        return readV2();
+      }
+
+      // ---------------- DOM refs ----------------
+      const cartListEl = document.getElementById("cartList");
+      const subtotalEl = document.getElementById("subtotal");
+      const totalEl = document.getElementById("total");
+      const nextBtn = document.getElementById("nextBtn");
+
+      // ---------------- Render ----------------
       function renderCart() {
-        const tableBody = document.querySelector("#cartTable tbody");
-        tableBody.innerHTML = "";
-        let total = 0;
+        const items = ensureCart();
+        cartListEl.innerHTML = "";
 
-        cart.forEach((item, index) => {
-          total += item.price;
-          tableBody.innerHTML += `
-          <tr>
-            <td>${item.name}</td>
-            <td>${item.price} GNF</td>
-            <td><button onclick="removeFromCart(${index})">❌</button></td>
-          </tr>`;
-        });
+        if (!items.length) {
+          nextBtn.disabled = true;
+          subtotalEl.textContent = "0 GNF";
+          totalEl.textContent = "0 GNF";
+          cartListEl.innerHTML = `
+            <div class="card bg-white rounded-2xl p-8 text-center">
+              <p class="text-gray-600 mb-4">Votre panier est vide 🫗</p>
+              <a href="boutique.html" class="inline-block bg-mb-orange text-white px-5 py-3 rounded-xl">Voir la boutique</a>
+            </div>`;
+          return;
+        }
 
-        document.getElementById("totalPrice").textContent = total;
-        document.getElementById("cartCount").textContent = cart.length;
-      }
+        nextBtn.disabled = false;
 
-      function addToCart(name, price) {
-        cart.push({ name, price });
-        saveCart();
-        renderCart();
-        showPopup(`${name} ajouté au panier ✅`);
-      }
+        let subtotal = 0;
+        items.forEach((it, idx) => {
+          const price = Number(it.price) || 0;
+          const qty = Number(it.qty) || 1;
+          const line = price * qty;
+          subtotal += line;
 
-      function removeFromCart(index) {
-        cart.splice(index, 1);
-        saveCart();
-        renderCart();
-      }
+          const row = document.createElement("article");
+          row.className =
+            "card bg-white rounded-2xl p-4 flex items-center gap-4";
+          row.innerHTML = `
+            <img src="${
+              it.img || "image1.png"
+            }" alt="" class="w-24 h-24 object-contain rounded-lg bg-[#FFF0E5]"/>
+            <div class="flex-1">
+              <p class="font-medium text-mb-brown">${it.name}</p>
+              <p class="text-sm text-gray-500">Prix unitaire : ${money(
+                price
+              )}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button class="qty-btn minus" aria-label="Diminuer">−</button>
+              <span class="min-w-[24px] text-center">${qty}</span>
+              <button class="qty-btn plus" aria-label="Augmenter">+</button>
+            </div>
+            <div class="w-24 text-right font-semibold">${money(line)}</div>
+            <button class="text-red-500 hover:underline remove" title="Supprimer">🗑️</button>
+          `;
 
-      function clearCart() {
-        cart = [];
-        saveCart();
-        renderCart();
-      }
-
-      function showPopup(message) {
-        const popup = document.getElementById("popup");
-        popup.textContent = message;
-        popup.style.display = "block";
-        setTimeout(() => popup.classList.add("show"), 10);
-        setTimeout(() => {
-          popup.classList.remove("show");
-          setTimeout(() => {
-            popup.style.display = "none";
-          }, 500);
-        }, 2000);
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        renderCart();
-
-        document.querySelectorAll(".addToCartBtn").forEach((button) => {
-          button.addEventListener("click", () => {
-            const name = button.getAttribute("data-name");
-            const price = parseInt(button.getAttribute("data-price"));
-            addToCart(name, price);
+          row.querySelector(".minus").addEventListener("click", () => {
+            const cart = ensureCart();
+            const current = Number(cart[idx].qty) || 1;
+            if (current > 1) cart[idx].qty = current - 1;
+            else cart.splice(idx, 1);
+            writeV2(cart);
+            renderCart();
           });
-        });
-
-        document.getElementById("cartIcon").addEventListener("click", () => {
-          document.getElementById("cartPanel").classList.add("active");
-        });
-
-        document.getElementById("closeCart").addEventListener("click", () => {
-          document.getElementById("cartPanel").classList.remove("active");
-        });
-
-        document
-          .getElementById("clearCart")
-          .addEventListener("click", clearCart);
-
-        document
-          .getElementById("checkoutForm")
-          .addEventListener("submit", function (e) {
-            if (cart.length === 0) {
-              e.preventDefault();
-              showPopup("Votre panier est vide 🫗");
-              return;
-            }
-            const orderDetails = cart
-              .map((item) => `${item.name} - ${item.price} GNF`)
-              .join("\n");
-            const total = document.getElementById("totalPrice").textContent;
-            document.getElementById("orderDetails").value =
-              orderDetails + `\n\nTotal : ${total} GNF`;
-            clearCart();
+          row.querySelector(".plus").addEventListener("click", () => {
+            const cart = ensureCart();
+            cart[idx].qty = (Number(cart[idx].qty) || 1) + 1;
+            writeV2(cart);
+            renderCart();
           });
+          row.querySelector(".remove").addEventListener("click", () => {
+            const cart = ensureCart();
+            cart.splice(idx, 1);
+            writeV2(cart);
+            renderCart();
+          });
+
+          cartListEl.appendChild(row);
+        });
+
+        subtotalEl.textContent = money(subtotal);
+        totalEl.textContent = money(subtotal); // Livraison : à convenir
+      }
+
+      // ---------------- Actions ----------------
+      nextBtn.addEventListener("click", () => {
+        if (ensureCart().length) window.location.href = "informations.html";
       });
+
+      // Initial render
+      renderCart();
     </script>
   </body>
 </html>

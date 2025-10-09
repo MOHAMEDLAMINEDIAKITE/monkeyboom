@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique - Monkey Boom</title>
+
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "mb-orange": "#FF8C42",
+              "mb-beige": "#F9DEC9",
+              "mb-green": "#78BE20",
+              "mb-brown": "#8B4513",
+            },
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+              fredoka: ['"Fredoka One"', "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #fff7ef;
+      }
+      .card {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+      .pill {
+        border: 1.5px dashed #ff8c42;
+      }
+    </style>
+  </head>
+  <body class="text-mb-brown">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur sticky top-0 z-40">
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="logo monkey.png" alt="Monkey Boom" width="110" />
+          <span class="font-fredoka text-xl text-mb-orange">Monkey Boom</span>
+        </a>
+        <nav class="hidden sm:flex gap-6 text-mb-brown">
+          <a href="index.html#accueil" class="hover:underline">Accueil</a>
+          <a href="index.html#a-propos" class="hover:underline">À propos</a>
+          <span class="font-semibold text-mb-brown">Boutique</span>
+          <a href="index.html#contact" class="hover:underline">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <h1 class="text-3xl text-center font-fredoka mb-2">Notre Boutique</h1>
+      <p class="text-center text-gray-600 mb-8">
+        Découvrez notre sélection de bonbons naturels, fabriqués avec des
+        ingrédients de qualité et beaucoup d'amour.
+      </p>
+
+      <!-- Produits (4 uniques) -->
+      <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Baobab -->
+        <article class="card bg-white rounded-2xl p-4">
+          <div class="pill rounded-xl p-3 bg-[#FFE9D9]">
+            <img
+              src="image1.png"
+              alt="Bonbon Baobab"
+              class="w-full h-40 object-contain"
+            />
+          </div>
+          <div class="text-center mt-4">
+            <h3 class="font-semibold">Bonbon Baobab</h3>
+            <p class="text-sm text-gray-600">Délicieux bonbon naturel</p>
+            <p class="font-bold mt-1">5000 GNF</p>
+            <button
+              class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
+              data-name="Bonbon Baobab"
+              data-price="5000"
+            >
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+        <!-- Cacao -->
+        <article class="card bg-white rounded-2xl p-4">
+          <div class="pill rounded-xl p-3 bg-[#F6E7C9]">
+            <img
+              src="image3.png"
+              alt="Bonbon Cacao"
+              class="w-full h-40 object-contain"
+            />
+          </div>
+          <div class="text-center mt-4">
+            <h3 class="font-semibold">Bonbon Cacao</h3>
+            <p class="text-sm text-gray-600">Saveur chocolatée</p>
+            <p class="font-bold mt-1">7000 GNF</p>
+            <button
+              class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
+              data-name="Bonbon Cacao"
+              data-price="7000"
+            >
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+        <!-- Pomme -->
+        <article class="card bg-white rounded-2xl p-4">
+          <div class="pill rounded-xl p-3 bg-[#DFF3D8]">
+            <img
+              src="image2.png"
+              alt="Bonbon Pomme"
+              class="w-full h-40 object-contain"
+            />
+          </div>
+          <div class="text-center mt-4">
+            <h3 class="font-semibold">Bonbon Pomme</h3>
+            <p class="text-sm text-gray-600">Goût fruité et frais</p>
+            <p class="font-bold mt-1">6000 GNF</p>
+            <button
+              class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
+              data-name="Bonbon Pomme"
+              data-price="6000"
+            >
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+        <!-- Myrtille -->
+        <article class="card bg-white rounded-2xl p-4">
+          <div class="pill rounded-xl p-3 bg-[#DCEAFB]">
+            <img
+              src="image4.png"
+              alt="Bonbon Myrtille"
+              class="w-full h-40 object-contain"
+            />
+          </div>
+          <div class="text-center mt-4">
+            <h3 class="font-semibold">Bonbon Myrtille</h3>
+            <p class="text-sm text-gray-600">Délicieux et acidulé</p>
+            <p class="font-bold mt-1">8000 GNF</p>
+            <button
+              class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
+              data-name="Bonbon Myrtille"
+              data-price="8000"
+            >
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- CTA Panier -->
+      <div class="text-center mt-10">
+        <a
+          href="panier.html"
+          class="inline-block bg-mb-green text-white px-6 py-3 rounded-xl font-medium hover:brightness-95"
+        >
+          Voir le panier & passer à la caisse
+        </a>
+      </div>
+    </main>
+
+    <!-- No floating cart. No right-side drawer. -->
+    <script>
+      // ---- Cart V2 (shared with panier/informations/confirmation) ----
+      function getCartV2() {
+        try {
+          return JSON.parse(localStorage.getItem("monkeyCartV2")) || [];
+        } catch {
+          return [];
+        }
+      }
+      function setCartV2(items) {
+        localStorage.setItem("monkeyCartV2", JSON.stringify(items));
+        // ne plus utiliser l'ancien stockage
+        localStorage.removeItem("monkeyCart");
+      }
+
+      function addToCart(name, price) {
+        const cart = getCartV2();
+        const p = Number(price);
+        const i = cart.findIndex(
+          (it) => it.name === name && Number(it.price) === p
+        );
+        if (i >= 0) cart[i].qty = (cart[i].qty || 1) + 1;
+        else cart.push({ name, price: p, qty: 1, img: imageFor(name) });
+        setCartV2(cart);
+        toast(`${name} ajouté au panier ✅`);
+      }
+
+      function imageFor(name) {
+        const map = {
+          "Bonbon Baobab": "image1.png",
+          "Bonbon Cacao": "image3.png",
+          "Bonbon Pomme": "image2.png",
+          "Bonbon Myrtille": "image4.png",
+        };
+        return map[name] || "image1.png";
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".addToCartBtn").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            addToCart(btn.dataset.name, btn.dataset.price)
+          );
+        });
+      });
+
+      function toast(msg) {
+        const el = document.createElement("div");
+        el.textContent = msg;
+        el.style.cssText =
+          "position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);background:#78BE20;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:.25s";
+        document.body.appendChild(el);
+        requestAnimationFrame(() => {
+          el.style.opacity = "1";
+          el.style.transform = "translateX(-50%) translateY(0)";
+        });
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transform = "translateX(-50%) translateY(8px)";
+          setTimeout(() => el.remove(), 250);
+        }, 1400);
+      }
+    </script>
+  </body>
+</html>
