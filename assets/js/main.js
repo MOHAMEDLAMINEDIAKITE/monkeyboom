@@ -1,5 +1,8 @@
 // Main JS for Monkey Boom
 document.addEventListener("DOMContentLoaded", () => {
+  emailjs.init({
+    publicKey: "Hm7vVzBf1_WMwBOtK",
+  });
   // ====== Smooth internal link scrolling (native behavior via CSS) ======
 
   // ====== Slider ======
@@ -42,62 +45,68 @@ document.addEventListener("DOMContentLoaded", () => {
     startAuto();
   }
 
-  // ====== Contact Form (Getform) ======
+  // ====== Contact Form (EmailJS) ======
   const contactForm = document.getElementById("contactForm");
   const contactSuccess = document.getElementById("contactSuccess");
 
   if (contactForm) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const formData = new FormData(contactForm);
+
+      const fd = new FormData(contactForm);
+      const data = Object.fromEntries(fd.entries());
 
       try {
-        const res = await fetch(contactForm.action, {
-          method: contactForm.method || "POST",
-          body: formData,
-          headers: { Accept: "application/json" },
+        await emailjs.send("service_wiiafyh", "template_2439d4z", {
+          prenom: data.prenom || "",
+          nom: data.nom || "",
+          email: data.email || "",
+          telephone: data.telephone || "",
+          message: data.message || data.remarques || "",
         });
 
-        if (res.ok) {
-          if (contactSuccess) {
-            contactSuccess.classList.remove("hidden");
-          } else {
-            alert("Merci, votre message a été envoyé !");
-          }
-          contactForm.reset();
+        if (contactSuccess) {
+          contactSuccess.classList.remove("hidden");
         } else {
-          alert("Erreur lors de l’envoi. Veuillez réessayer.");
+          alert("✅ Message envoyé avec succès !");
         }
+
+        contactForm.reset();
       } catch (err) {
-        alert("Erreur réseau. Veuillez réessayer.");
+        console.log("EMAILJS FULL ERROR:", err);
+        alert(
+          "Erreur EmailJS : " +
+            JSON.stringify(err, Object.getOwnPropertyNames(err)),
+        );
       }
     });
   }
-
   // ====== Newsletter Form (Formcarry) ======
   const newsletterForm = document.getElementById("newsletterForm");
   const newsletterSuccess = document.getElementById("newsletterSuccess");
 
   if (newsletterForm) {
     newsletterForm.addEventListener("submit", async (e) => {
-      // Let the normal POST happen? If you prefer no reload, uncomment below:
       e.preventDefault();
-      const data = new FormData(newsletterForm);
+
+      const fd = new FormData(newsletterForm);
+      const data = Object.fromEntries(fd.entries());
+
       try {
-        const res = await fetch(newsletterForm.action, {
-          method: newsletterForm.method || "POST",
-          body: data,
+        await emailjs.send("service_wiiafyh", "template_bngjzyk", {
+          email: data.email,
         });
-        if (res.ok) {
-          newsletterForm.reset();
-          if (newsletterSuccess) {
-            newsletterSuccess.classList.remove("hidden");
-          }
+
+        newsletterForm.reset();
+
+        if (newsletterSuccess) {
+          newsletterSuccess.classList.remove("hidden");
         } else {
-          alert("Impossible d’enregistrer votre email pour l’instant.");
+          alert("✅ Merci pour votre inscription à la newsletter !");
         }
-      } catch (e2) {
-        alert("Erreur réseau. Réessayez plus tard.");
+      } catch (err) {
+        console.error("Erreur EmailJS:", err);
+        alert("❌ Impossible d'enregistrer votre email pour l'instant.");
       }
     });
   }

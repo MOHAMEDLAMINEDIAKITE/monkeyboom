@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -170,20 +170,27 @@
       </div>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
     <script>
-      // Read cart from V2 or migrate if needed (same helpers as panier)
+      // Initialisation EmailJS
+      (function () {
+        emailjs.init("Hm7vVzBf1_WMwBOtK");
+      })();
+
       function getCart() {
         return JSON.parse(localStorage.getItem("monkeyCartV2")) || [];
       }
+
       function money(v) {
         return `${v.toLocaleString("fr-FR")} GNF`;
       }
 
-      // Fill sidebar summary
       function renderSummary() {
         const items = getCart();
         const list = document.getElementById("summaryItems");
         const totalEl = document.getElementById("summaryTotal");
+
         list.innerHTML = "";
         let total = 0;
 
@@ -192,25 +199,30 @@
         } else {
           items.forEach((it) => {
             total += it.price * it.qty;
+
             const row = document.createElement("div");
+
             row.className = "flex items-center justify-between";
+
             row.innerHTML = `
-            <span class="text-sm">${it.qty} × ${it.name}</span>
-            <span class="text-sm font-medium">${money(
-              it.price * it.qty
-            )}</span>`;
+        <span class="text-sm">${it.qty} × ${it.name}</span>
+        <span class="text-sm font-medium">${money(it.price * it.qty)}</span>
+        `;
+
             list.appendChild(row);
           });
         }
+
         totalEl.textContent = money(total);
       }
+
       renderSummary();
 
-      // Submit: build order payload, (optionally POST to your endpoint), then store in session & go to confirmation
       document
         .getElementById("clientForm")
         .addEventListener("submit", async (e) => {
           e.preventDefault();
+
           const fd = new FormData(e.target);
           const customer = Object.fromEntries(fd.entries());
           const cart = getCart();
@@ -221,11 +233,12 @@
             return;
           }
 
-          // Compose a human-readable order summary
           const lines = cart.map(
-            (it) => `${it.qty} × ${it.name} — ${money(it.price * it.qty)}`
+            (it) => `${it.qty} × ${it.name} — ${money(it.price * it.qty)}`,
           );
+
           const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+
           const order = {
             customer,
             items: cart,
@@ -233,31 +246,29 @@
             createdAt: new Date().toISOString(),
           };
 
-          // Save for confirmation page
           sessionStorage.setItem("lastOrder", JSON.stringify(order));
 
-          // OPTIONAL: send to email service (uncomment & set your endpoint)
-          // try {
-          //   await fetch("https://formsubmit.co/monkeyboom224@gmail.com", {
-          //     method: "POST",
-          //     headers: {"Content-Type":"application/x-www-form-urlencoded"},
-          //     body: new URLSearchParams({
-          //       orderDetails: lines.join("\n") + `\n\nTotal : ${money(total)}`,
-          //       prenom: customer.prenom,
-          //       nom: customer.nom,
-          //       telephone: customer.telephone,
-          //       email: customer.email || "",
-          //       quartier: customer.quartier,
-          //       remarques: customer.remarques || ""
-          //     })
-          //   });
-          // } catch(err){ console.warn("Envoi email échoué (hors-ligne ou refus).", err); }
+          // 🔥 Envoi EmailJS
+          try {
+            await emailjs.send("service_wiiafyh", "template_bngjzyk", {
+              prenom: customer.prenom,
+              nom: customer.nom,
+              telephone: customer.telephone,
+              email: customer.email || "",
+              quartier: customer.quartier,
+              remarques: customer.remarques || "",
+              commande: lines.join("\n"),
+              total: money(total),
+            });
+          } catch (err) {
+            alert("Erreur EmailJS : " + JSON.stringify(err));
+          }
 
-          // Clear cart after confirmation
+          // vider panier
           localStorage.removeItem("monkeyCartV2");
-          localStorage.removeItem("monkeyCart"); // legacy
+          localStorage.removeItem("monkeyCart");
 
-          // Go to confirmation
+          // redirection confirmation
           window.location.href = "confirmation.html";
         });
     </script>

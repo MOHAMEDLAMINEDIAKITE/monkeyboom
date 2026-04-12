@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+²<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -34,12 +34,104 @@
         font-family: "Poppins", sans-serif;
         background: #fff7ef;
       }
+
       .card {
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
       }
+
       .pill {
         border: 1.5px dashed #ff8c42;
       }
+
+      /* --- LE FIX POUR LE BOUTON --- */
+
+      /* On crée un conteneur pour le bouton du bas */
+      .cart-footer-container {
+        position: fixed; /* Reste en bas de l'écran */
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+         
+}
+.btn-checkout {
+  position: relative;
+  background-color: #76bc21;
+  color: white;
+  border-radius: 12px;
+  border: 1px solid #ff8c42;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  display: inline-block;
+  font-size: 15px;
+  padding: 18px;
+}
+
+.btn-checkout span:first-child {
+  position: relative;
+  z-index: 10;
+  transition: all 0.6s cubic-bezier(0.48,0,0.12,1);
+}
+
+.btn-checkout span:last-child {
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,150%);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.48,0,0.12,1);
+}
+
+.btn-checkout:after {
+  content: "";
+  position: absolute;
+  bottom: -50%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ff8c42;
+  transform-origin: bottom center;
+  transform: skewY(9.3deg) scaleY(0);
+  transition: transform 0.6s cubic-bezier(0.48,0,0.12,1);
+}
+
+.btn-checkout:hover:after {
+  transform: skewY(9.3deg) scaleY(2);
+}
+
+.btn-checkout:hover span:last-child {
+  transform: translate(-50%,-50%);
+  opacity: 1;
+}
+.badge-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #e74c3c;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
     </style>
   </head>
   <body class="text-mb-brown">
@@ -70,7 +162,7 @@
 
       <!-- Produits (4 uniques) -->
       <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Baobab -->
+        <!-- kiri gingembre -->
         <article class="card bg-white rounded-2xl p-4">
           <div class="pill rounded-xl p-3 bg-[#FFE9D9]">
             <img
@@ -93,22 +185,22 @@
           </div>
         </article>
 
-        <!-- Cacao -->
+        <!-- kiri naturel -->
         <article class="card bg-white rounded-2xl p-4">
           <div class="pill rounded-xl p-3 bg-[#F6E7C9]">
             <img
-              src="image3.png"
-              alt="Bonbon Cacao"
+              src="image2.png"
+              alt="Bonbon naturel"
               class="w-full h-40 object-contain"
             />
           </div>
           <div class="text-center mt-4">
-            <h3 class="font-semibold">Bonbon Cacao</h3>
+            <h3 class="font-semibold">Bonbon naturel</h3>
             <p class="text-sm text-gray-600">Saveur chocolatée</p>
             <p class="font-bold mt-1">7000 GNF</p>
             <button
               class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
-              data-name="Bonbon Cacao"
+              data-name="Bonbon naturel"
               data-price="7000"
             >
               Ajouter au panier
@@ -116,22 +208,22 @@
           </div>
         </article>
 
-        <!-- Pomme -->
+        <!-- kiri tamarin  -->
         <article class="card bg-white rounded-2xl p-4">
           <div class="pill rounded-xl p-3 bg-[#DFF3D8]">
             <img
-              src="image2.png"
-              alt="Bonbon Pomme"
+              src="image3.png"
+              alt="Bonbon Tamarin"
               class="w-full h-40 object-contain"
             />
           </div>
           <div class="text-center mt-4">
-            <h3 class="font-semibold">Bonbon Pomme</h3>
+            <h3 class="font-semibold">Bonbon Tamarin</h3>
             <p class="text-sm text-gray-600">Goût fruité et frais</p>
             <p class="font-bold mt-1">6000 GNF</p>
             <button
               class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
-              data-name="Bonbon Pomme"
+              data-name="Bonbon Tamarin"
               data-price="6000"
             >
               Ajouter au panier
@@ -139,22 +231,68 @@
           </div>
         </article>
 
-        <!-- Myrtille -->
+        <!-- mini kiri gingembre -->
         <article class="card bg-white rounded-2xl p-4">
           <div class="pill rounded-xl p-3 bg-[#DCEAFB]">
             <img
               src="image4.png"
-              alt="Bonbon Myrtille"
+              alt="Bonbon gingembre"
               class="w-full h-40 object-contain"
             />
           </div>
           <div class="text-center mt-4">
-            <h3 class="font-semibold">Bonbon Myrtille</h3>
+            <h3 class="font-semibold">Bonbon gingembre</h3>
             <p class="text-sm text-gray-600">Délicieux et acidulé</p>
             <p class="font-bold mt-1">8000 GNF</p>
             <button
               class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
-              data-name="Bonbon Myrtille"
+              data-name="Bonbon gingembre"
+              data-price="8000"
+            >
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+        <!-- mini kiri naturel -->
+        <article class="card bg-white rounded-2xl p-4">
+          <div class="pill rounded-xl p-3 bg-[#DCEAFB]">
+            <img
+              src="image5.png"
+              alt="Bonbon Naturel"
+              class="w-full h-40 object-contain"
+            />
+          </div>
+          <div class="text-center mt-4">
+            <h3 class="font-semibold">Bonbon Naturel</h3>
+            <p class="text-sm text-gray-600">Délicieux et acidulé</p>
+            <p class="font-bold mt-1">8000 GNF</p>
+            <button
+              class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
+              data-name="Bonbon Naturel"
+              data-price="8000"
+            >
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+        <!-- mini kiri tamarin -->
+        <article class="card bg-white rounded-2xl p-4">
+          <div class="pill rounded-xl p-3 bg-[#DCEAFB]">
+            <img
+              src="image6.png"
+              alt="Bonbon tamarin"
+              class="w-full h-40 object-contain"
+            />
+          </div>
+          <div class="text-center mt-4">
+            <h3 class="font-semibold">Bonbon Tamarin</h3>
+            <p class="text-sm text-gray-600">Délicieux et acidulé</p>
+            <p class="font-bold mt-1">8000 GNF</p>
+            <button
+              class="addToCartBtn mt-3 bg-mb-orange text-white px-4 py-2 rounded-xl"
+              data-name="Bonbon Tamarin"
               data-price="8000"
             >
               Ajouter au panier
@@ -164,19 +302,20 @@
       </section>
 
       <!-- CTA Panier -->
-      <div class="text-center mt-10">
-        <a
-          href="panier.html"
-          class="inline-block bg-mb-green text-white px-6 py-3 rounded-xl font-medium hover:brightness-95"
-        >
-          Voir le panier & passer à la caisse
-        </a>
-      </div>
+      <div class="text-center mt-10 mb-20"> <div class="badge-wrapper">
+    <a
+      href="panier.html"
+      class="inline-block bg-mb-green text-white px-6 py-3 rounded-xl font-medium hover:brightness-95 btn-checkout"
+    >
+      Voir le panier & passer à la caisse
+    </a>
+    <span id="cart-count" class="cart-badge hidden">0</span>
+  </div>
     </main>
 
     <!-- No floating cart. No right-side drawer. -->
     <script>
-      // ---- Cart V2 (shared with panier/informations/confirmation) ----
+      // ---- Fonctions de gestion du Panier ----
       function getCartV2() {
         try {
           return JSON.parse(localStorage.getItem("monkeyCartV2")) || [];
@@ -184,20 +323,53 @@
           return [];
         }
       }
+
       function setCartV2(items) {
         localStorage.setItem("monkeyCartV2", JSON.stringify(items));
-        // ne plus utiliser l'ancien stockage
-        localStorage.removeItem("monkeyCart");
+        localStorage.removeItem("monkeyCart"); // Nettoyage ancien stock
+        updateBadge(); // On met à jour le badge à chaque fois que le panier change
+      }
+
+      // ---- Mise à jour visuelle du Badge ----
+      function updateBadge() {
+        const badge = document.getElementById("cart-count");
+        if (!badge) return;
+
+        const cart = getCartV2();
+        // Calcule la somme totale des quantités (qty)
+        const totalArticles = cart.reduce(
+          (sum, item) => sum + (item.qty || 0),
+          0,
+        );
+
+        badge.innerText = totalArticles;
+
+        // Affiche ou cache le badge selon le contenu
+        if (totalArticles > 0) {
+          badge.classList.remove("hidden");
+          // Petite animation de "pop"
+          badge.style.transform = "scale(1.2)";
+          setTimeout(() => {
+            badge.style.transform = "scale(1)";
+          }, 100);
+        } else {
+          badge.classList.add("hidden");
+        }
       }
 
       function addToCart(name, price) {
         const cart = getCartV2();
         const p = Number(price);
         const i = cart.findIndex(
-          (it) => it.name === name && Number(it.price) === p
+          (it) => it.name === name && Number(it.price) === p,
         );
-        if (i >= 0) cart[i].qty = (cart[i].qty || 1) + 1;
-        else cart.push({ name, price: p, qty: 1, img: imageFor(name) });
+
+        if (i >= 0) {
+          cart[i].qty = (cart[i].qty || 1) + 1;
+        } else {
+          cart.push({ name, price: p, qty: 1, img: imageFor(name) });
+        }
+
         setCartV2(cart);
         toast(`${name} ajouté au panier ✅`);
       }
@@ -212,10 +384,16 @@
         return map[name] || "image1.png";
       }
 
+      // ---- Initialisation au chargement ----
       document.addEventListener("DOMContentLoaded", () => {
+        // 1. Initialise le badge au chargement de la page (important !)
+        updateBadge();
+
+        // 2. Écoute les clics sur les boutons d'ajout
+        // Note : Vérifie bien que tes boutons ont la classe ".addToCartBtn"
         document.querySelectorAll(".addToCartBtn").forEach((btn) => {
           btn.addEventListener("click", () =>
-            addToCart(btn.dataset.name, btn.dataset.price)
+            addToCart(btn.dataset.name, btn.dataset.price),
           );
         });
       });
